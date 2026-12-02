@@ -6,13 +6,14 @@ Migration de données de santé: A partir des données de https://www.kaggle.com
 il s'agit de construire une base de données sous docker MongoDB hébergée sous AWS
 
 # Prérequis
-importer le fichier de données healthcare_dataset.csv sur le serveur
-importer le script import_csv.py
-importer le script verifier_csv.py
-importer le script normalisation_nom.py
-importer le compose.yml
-importer le dsn.ini
+- importer le fichier de données healthcare_dataset.csv sur le serveur
+- importer le script import_csv.py
+- importer le script verifier_csv.py
+- importer le script normalisation_nom.py
+- importer le compose.yml
+- importer le dsn.ini
 
+# mettez à jour le dsn.ini avec les informations souhaitées
 # Créer le container 
 sudo docker compose up -d
 
