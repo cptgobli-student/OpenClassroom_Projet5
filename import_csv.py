@@ -1,17 +1,25 @@
 import csv
 import os
 import sys
+import configparser
+
 from datetime import datetime
 from pymongo import MongoClient
 from bson import ObjectId
 
-#fichier cible
+config = configparser.ConfigParser()
+config.read("dns.ini")
+MONGO_ROOT_USER =config["dns"]["MONGO_ROOT_USER"]
+MONGO_ROOT_PASSWORD=config["dns"]["MONGO_ROOT_PASSWORD"]
+hostname = config["dns"]["hostname"]
+port =config["dns"]["port"]
+
 fichier = sys.argv[1] if len(sys.argv) > 1 else "./data/healthcare_dataset.csv"
 
 # connexion
-MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
+#MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
 #si base back 
-#export MONGO_URI='mongodb://utilisateur:mot_de_passe@serveur:27017/?authSource=admin
+MONGO_URI=os.getenv("MONGO_URI",f"mongodb://{MONGO_ROOT_USER}:{MONGO_ROOT_PASSWORD}@{hostname}:{port}/?authSource=admin")
 
 
 #definition de fonction de conversion de format de date
