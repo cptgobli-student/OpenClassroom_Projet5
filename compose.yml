@@ -1,6 +1,8 @@
 services:
   mongodb:
     image: mongo:8.0
+    networks :
+            - app-network
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER}
@@ -9,6 +11,16 @@ services:
       - "127.0.0.1:27018:27017"
     volumes:
       - ./mongodb-data:/data/db
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mongosh --quiet --username \"$${MONGO_INITDB_ROOT_USERNAME}\" --password \"$${MONGO_INITDB_ROOT_PASSWORD}\" --authenticationDatabase admin --eval \"db.adminCommand('ping').ok\" | grep 1"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 
   importer:
     image: python:3.12-slim
@@ -22,6 +34,14 @@ services:
       sh -c "pip install --no-cache-dir pymongo &&
              python import_csv.py /app/csv/healthcare_dataset.csv"
     depends_on:
-      - mongodb
+        mongodb:
+                condition: service_healthy
+    networks:
+        -  app-network
     profiles:
-      - import
+        - import
+
+networks:
+  app-network:
+    name: openclassroom_projet5
+    driver: bridge
