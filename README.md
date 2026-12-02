@@ -56,7 +56,7 @@ sudo docker exec -it  {Nom_Container} mongosh
 	  roles: [{ role: "utilisateur", db: "hospitalDB" }]
 	})
 # Importer les données
-        sudo python3 import_csv.py healthcare_dataset.csv	
+        sudo python3 import_csv.py data/healthcare_dataset.csv	
 # Vérifier les données de la source: génère un rapport
 	sudo python3 verifier_csv.py ./data/healthcare_dataset.csv
 # Normaliser les noms patients
