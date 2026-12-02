@@ -9,7 +9,9 @@ il s'agit de construire une base de données sous docker MongoDB hébergée sous
 importer le fichier de données healthcare_dataset.csv sur le serveur
 importer le script import_csv.py
 importer le script verifier_csv.py
+importer le script normalisation_nom.py
 importer le compose.yml
+importer le dsn.ini
 
 # Créer le container 
 sudo docker compose up -d
@@ -29,3 +31,6 @@ sudo docker exec -it  {Nom_Container} mongosh
         sudo python3 import_csv.py healthcare_dataset.csv	
 # Vérifier les données de la source: génère un rapport
 	sudo python3 verifier_csv.py ./data/healthcare_dataset.csv
+# Normaliser les noms patients
+	sudo python3 normalisation_nom.py
+
