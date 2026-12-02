@@ -3,10 +3,10 @@ services:
     image: mongo:8.0
     restart: unless-stopped
     environment:
-      MONGO_INITDB_ROOT_USERNAME: admin
-      MONGO_INITDB_ROOT_PASSWORD: admin!
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
     ports:
-      - "127.0.0.1:27018:27018"
+      - "127.0.0.1:27018:27017"
     volumes:
       - ./mongodb-data:/data/db
 
@@ -17,7 +17,7 @@ services:
       - ./csv:/app/csv:ro
       - ./import_csv.py:/app/import_csv.py:ro
     environment:
-      MONGO_URI: mongodb://admin:admin!@mongodb:27018/?authSource=admin
+      MONGO_URI: mongodb://${MONGO_ROOT_USER}:${MONGO_ROOT_PASSWORD}@mongodb:27017/?authSource=admin
     command: >
       sh -c "pip install --no-cache-dir pymongo &&
              python import_csv.py /app/csv/healthcare_dataset.csv"
