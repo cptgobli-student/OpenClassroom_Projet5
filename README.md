@@ -27,7 +27,34 @@ sudo docker exec -it  {Nom_Container} mongosh
 	db.createCollection("admissions")
 	db.createCollection("administrations")
 	db.createCollection("patients")
+# Créer les comptes et roles 
+	db.createRole({
+	  role: "administrateur",
+	  privileges: [
+		{ resource: { db: "hospitalDB", collection: "" }, actions: ["find", "insert", "update", "remove"] }
+	  ],
+	  roles: []
+	})
 
+	db.createRole({
+	  role: "utilisateur",
+	  privileges: [
+		{ resource: { db: "hospitalDB", collection: "" }, actions: ["find"] }
+	  ],
+	  roles: []
+	})
+
+	db.createUser({
+	  user: "admin",
+	  pwd: passwordPrompt(),
+	  roles: [{ role: "administrateur", db: "hospitalDB" }]
+	})
+
+	db.createUser({
+	  user: "user",
+	  pwd: passwordPrompt(),
+	  roles: [{ role: "utilisateur", db: "hospitalDB" }]
+	})
 # Importer les données
         sudo python3 import_csv.py healthcare_dataset.csv	
 # Vérifier les données de la source: génère un rapport
