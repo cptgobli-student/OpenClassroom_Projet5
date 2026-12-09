@@ -2,7 +2,6 @@ import csv
 import os
 import sys
 import configparser
-
 from datetime import datetime
 from pymongo import MongoClient
 from bson import ObjectId
